@@ -22,6 +22,8 @@ def inspect_input(text):
     findings = []
     for assessment in result.get("assessments", []):
         for policy, data in assessment.items():
+            if policy in ("invocationMetrics", "appliedGuardrailDetails"):
+                continue
             if policy not in ("contentPolicy", "topicPolicy", "wordPolicy",
                               "sensitiveInformationPolicy"):
                 return "BLOCKED", "UNKNOWN", None
